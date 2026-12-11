@@ -182,7 +182,7 @@ openfile:
 
     lw          ra, 0x0(sp); return skipping the seek, and with the file open
     jr          ra
-    addiu       sp, sp, 0x10
+    addiu       sp, sp, 0x14
 
 read:
     addiu       sp, sp, -0x8
@@ -237,7 +237,7 @@ seek:
     nop
     lw          ra, 0x0(sp)
     jr          ra
-    addiu       sp, sp, 14
+    addiu       sp, sp, 0x14
 @@after:
     sh          v0, 0x0(v1)
     b           closeopenfile
@@ -301,7 +301,7 @@ load_patch:
     lw          s0, 0x08(sp)
     lw          v0, 0x0C(sp)
     j           CRYPTO_HOOK + 8
-    addiu       sp, sp, 0xC
+    addiu       sp, sp, 0x10
 
 decrypter:
     addiu       sp, sp, -4
